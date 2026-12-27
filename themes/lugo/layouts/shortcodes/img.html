@@ -1,21 +1,59 @@
-<!--
-	class: class of the figure
-	link: url the image directs to
-	alt: alternative text
-	caption: caption
-	mouse: what the image says when moused over ("title" in HTML)
--->
-<figure {{ with .Get "class" }}class="{{.}}"{{ end -}}>
-	{{- with .Get "link"}}<a href="{{.}}">{{ end -}}
-	<img src="{{ .Get "src" }}"
-	     {{- with .Get "mouse" }} title="{{.}}"{{ end -}}
-	     {{- with .Get "alt" }} alt="{{.}}"{{ end -}}
-	     loading="lazy"
-	>
-	{{- if .Get "link"}}</a>{{ end -}}
-	{{- with .Get "caption" -}}
-	<figcaption>
-	{{- . -}}
-	</figcaption>
+{{- $src := .Get "src" | strings.TrimPrefix "/" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" -}}
+{{- $link := .Get "link" -}}
+{{- $class := .Get "class" -}}
+{{- $title := .Get "mouse" -}}
+{{- $priority := .Get "priority" -}}
+{{- $isHigh := eq $priority "high" -}}
+{{- $sizes := .Get "sizes" | default "(max-width: 45rem) calc(100vw - 2.5rem), 40rem" -}}
+{{- $img := resources.Get $src -}}
+
+{{- if $caption -}}
+<figure{{ with $class }} class="{{ . }}"{{ end }}>
+{{- end -}}
+{{- with $link }}<a href="{{ . }}">{{ end -}}
+
+{{- if $img -}}
+	{{- $widths := slice 480 800 1200 -}}
+	{{- $webpSrcset := slice -}}
+	{{- $fallbackSrcset := slice -}}
+	{{- $ext := path.Ext $img.Name | strings.ToLower -}}
+	{{- range $w := $widths -}}
+		{{- if lt $w $img.Width -}}
+			{{- $rw := $img.Resize (printf "%dx webp q82" $w) -}}
+			{{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $rw.RelPermalink $rw.Width) -}}
+			{{- $rf := $img.Resize (printf "%dx" $w) -}}
+			{{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $rf.RelPermalink $rf.Width) -}}
+		{{- end -}}
 	{{- end -}}
+	{{- $origWebp := $img.Resize (printf "%dx webp q82" $img.Width) -}}
+	{{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $origWebp.RelPermalink $origWebp.Width) -}}
+	{{- $fallbackSrcset = $fallbackSrcset | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+	<picture>
+		<source type="image/webp" srcset="{{ delimit $webpSrcset ", " }}" sizes="{{ $sizes }}">
+		<img
+			src="{{ $img.RelPermalink }}"
+			srcset="{{ delimit $fallbackSrcset ", " }}"
+			sizes="{{ $sizes }}"
+			alt="{{ $alt }}"
+			width="{{ $img.Width }}"
+			height="{{ $img.Height }}"
+			{{- with $title }} title="{{ . }}"{{ end }}
+			{{- if $isHigh }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}
+		>
+	</picture>
+{{- else -}}
+	<img
+		src="{{ .Get "src" }}"
+		alt="{{ $alt }}"
+		{{- with $title }} title="{{ . }}"{{ end }}
+		{{- if $isHigh }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}
+	>
+{{- end -}}
+
+{{- if $link }}</a>{{ end -}}
+{{- with $caption }}
+	<figcaption>{{ . }}</figcaption>
 </figure>
+{{- end -}}

@@ -1,13 +1,14 @@
-        {{- if isset .Params "tags" -}}
-            {{- $tagsLen := len .Params.tags -}}
-            {{- if gt $tagsLen 0 -}}
-        <div style="clear:both" class=taglist>
-		{{- with .Site.Params.relatedtext }}{{ . }}<br>{{ end -}}
-                {{- range $k, $v := .Params.tags -}}
-                {{- $url := printf "/tags/%s" (. | urlize | lower) -}}
-                <a id="tag_{{ . | lower }}" href="{{ $url | absURL }}">{{ . | title }}</a>
-                {{- if lt $k (sub $tagsLen 1) }} &middot; {{ end -}}
-                {{- end -}}
-        </div>
-            {{- end -}}
-        {{- end }}
+{{- if isset .Params "tags" -}}
+	{{- $tagsLen := len .Params.tags -}}
+	{{- if gt $tagsLen 0 -}}
+<nav class="taglist" aria-label="Tags">
+	{{- with .Site.Params.relatedtext }}<p class="taglist-label">{{ . }}</p>{{ end }}
+	<ul>
+		{{- range .Params.tags }}
+		{{- $url := printf "/tags/%s" (. | urlize | lower) }}
+		<li><a id="tag_{{ . | urlize | lower }}" href="{{ $url | relURL }}">{{ . | title }}</a></li>
+		{{- end }}
+	</ul>
+</nav>
+	{{- end -}}
+{{- end -}}

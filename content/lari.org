@@ -1,5 +1,6 @@
 #+title: Lari
 #+date: <2026-07-03 Fri>
+#+lang: id
 
 dulu saya lari karena saya berpikir lari itu baik.
 kemudian saya berhenti. saya menyadari bahwa saya lari bukan karena manfaatnya. tapi karena lari dari sesuatu!

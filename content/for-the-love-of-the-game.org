@@ -1,5 +1,6 @@
 #+title: For The Love Of The Game
 #+date: <2026-09-19 Sat>
+#+lang: id
 * Siraman Rohani
 
 X, seorang anak muda, selalu kebingungan ketika melihat Y, orang tua, yang ulet dan rajin menyirami halaman rumah. Asumsi X, terkait maksud dan tujuan dari aktivitas itu adalah mungkin untuk menurunkan suhu sekitar atau mengurangi debu beterbangan. Tapi asumsi tetaplah asumsi, X tidak pernah punya keberanian untuk mengungkapkan rasa penasarannya dan bertanya langsung.
@@ -41,8 +42,7 @@ Vietnamese zen master Thich Nhat Hanh says that there are two ways to clean the 
 In other words, =for the love of the game.=
 
 -----
-#+CAPTION: #for-the-love-of-the-game
-[[/images/game.png]]
+{{< img src="images/game.png" alt="Cartoon miner happily swinging a pickaxe past a vertical vein of diamonds he already uncovered" caption="#for-the-love-of-the-game" >}}
 -----
 ** Ultimate Game
 I have lost my appetite for competition.\\

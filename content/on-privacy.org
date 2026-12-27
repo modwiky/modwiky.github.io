@@ -2,5 +2,5 @@
 #+date: <2025-11-14 Fri>
 
 privacy is overrated
-** no one can access your conciousness
+* no one can access your conciousness
 so why the fuss?

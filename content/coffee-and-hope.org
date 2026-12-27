@@ -21,7 +21,7 @@ Thus, instead of go to the core of the problem --figuring out what the hell is g
 
 Hold on, I need to get a coffee..
 
-** Misc
+* Misc
 
 One day I was working on my bicycle that has flip-flop hub on the rear. On one side it was fixed and the other was freewheel. I wanted to remove the freewheel cog because I don't use it. The problem was that there wasn't a tool to do the job so I had to rely on the last resort: hammer and nail. I spent hours hammering the cog and Im sure it was the right direction but still it wouldn't come off. Damn it!
 

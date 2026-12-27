@@ -1,0 +1,325 @@
+@layer reset, base, components;
+
+:root {
+	/* Raw light & dark palettes (Solarized-inspired, tuned for WCAG AA >= 4.5:1) */
+	--bg-light: #ffffff;
+	--bg-dark: #002b36;
+	--text-light: #444444;
+	--text-dark: #adbcbc;
+
+	--blue-light: #186ca8;
+	--blue-dark: #6cb4ee;
+	--cyan-light: #1c7c75;
+	--cyan-dark: #38b2a8;
+	--green-light: #5f6e00;
+	--green-dark: #b5bd68;
+	--orange-light: #b84312;
+	--orange-dark: #e09078;
+	--violet-light: #6c71c4;
+	--violet-dark: #b294bb;
+	--magenta-light: #c02e75;
+	--magenta-dark: #dc94a8;
+
+	--muted-light: #586e75;
+	--muted-dark: #93a1a1;
+	--border-light: #d9d0b8;
+	--border-dark: #0c4b5a;
+
+	--code-bg-light: #fdf6e3;
+	--code-bg-dark: #073642;
+	--code-dark-light: #002b36;
+	--code-dark-dark: #001f27;
+	--code-text-light: #93a1a1;
+	--code-text-dark: #93a1a1;
+
+	/* Default (light) assignments for browsers without light-dark() */
+	--bg: var(--bg-light);
+	--text: var(--text-light);
+	--blue: var(--blue-light);
+	--cyan: var(--cyan-light);
+	--green: var(--green-light);
+	--orange: var(--orange-light);
+	--violet: var(--violet-light);
+	--magenta: var(--magenta-light);
+	--muted: var(--muted-light);
+	--border: var(--border-light);
+	--code-bg: var(--code-bg-light);
+	--code-dark: var(--code-dark-light);
+	--code-text: var(--code-text-light);
+	--blockquote-bg: var(--code-bg-light);
+
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: var(--bg-dark);
+		--text: var(--text-dark);
+		--blue: var(--blue-dark);
+		--cyan: var(--cyan-dark);
+		--green: var(--green-dark);
+		--orange: var(--orange-dark);
+		--violet: var(--violet-dark);
+		--magenta: var(--magenta-dark);
+		--muted: var(--muted-dark);
+		--border: var(--border-dark);
+		--code-bg: var(--code-bg-dark);
+		--code-dark: var(--code-dark-dark);
+		--code-text: var(--code-text-dark);
+		--blockquote-bg: var(--code-bg-dark);
+	}
+}
+
+@supports (color: light-dark(white, black)) {
+	:root {
+		--bg: light-dark(var(--bg-light), var(--bg-dark));
+		--text: light-dark(var(--text-light), var(--text-dark));
+		--blue: light-dark(var(--blue-light), var(--blue-dark));
+		--cyan: light-dark(var(--cyan-light), var(--cyan-dark));
+		--green: light-dark(var(--green-light), var(--green-dark));
+		--orange: light-dark(var(--orange-light), var(--orange-dark));
+		--violet: light-dark(var(--violet-light), var(--violet-dark));
+		--magenta: light-dark(var(--magenta-light), var(--magenta-dark));
+		--muted: light-dark(var(--muted-light), var(--muted-dark));
+		--border: light-dark(var(--border-light), var(--border-dark));
+		--code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+		--code-dark: light-dark(var(--code-dark-light), var(--code-dark-dark));
+		--code-text: light-dark(var(--code-text-light), var(--code-text-dark));
+		--blockquote-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+	}
+}
+
+@layer reset {
+	body,
+	main,
+	header,
+	footer,
+	nav,
+	article,
+	figure,
+	blockquote,
+	pre,
+	code,
+	img,
+	iframe {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+	}
+
+	figure {
+		margin-inline: 0;
+	}
+}
+
+@layer base {
+	body {
+		padding-block: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+		padding-inline: 1.25rem;
+		font-family: system-ui, sans-serif;
+		font-size: 1.125rem;
+		line-height: 1.5;
+		text-align: start;
+		overflow-wrap: break-word;
+		background: var(--bg);
+		color: var(--text);
+	}
+
+	main {
+		max-inline-size: 60ch;
+		margin-inline: auto;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+		line-height: 1.25;
+	}
+
+	header h1 {
+		color: var(--orange);
+		font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+	}
+
+	h2 {
+		color: var(--green);
+		font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.65rem);
+		margin-block-start: 2.5rem;
+		margin-block-end: 1rem;
+	}
+
+	h3 {
+		color: var(--blue);
+		font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+		margin-block-start: 2rem;
+		margin-block-end: 0.8rem;
+	}
+
+	p,
+	blockquote,
+	li {
+		text-wrap: pretty;
+	}
+
+	img {
+		display: block;
+		max-inline-size: 100%;
+		block-size: auto;
+	}
+
+	a {
+		color: var(--cyan);
+		text-underline-offset: 0.15em;
+	}
+
+	a:hover {
+		color: var(--blue);
+	}
+
+	:where(a:any-link, summary, pre[tabindex]):focus-visible {
+		outline: 2px solid var(--blue);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+
+	blockquote {
+		margin-block: 1.5rem;
+		margin-inline: 0;
+		padding: 1rem;
+		background: var(--blockquote-bg);
+		border-inline-start: 4px solid var(--violet);
+		color: var(--muted);
+	}
+
+	code {
+		background: var(--code-bg);
+		color: var(--orange);
+		padding-block: 0.15em;
+		padding-inline: 0.35em;
+		border-radius: 3px;
+		font-size: 0.9em;
+	}
+
+	pre {
+		background: var(--code-dark);
+		color: var(--code-text);
+		padding: 1rem;
+		overflow-x: auto;
+		border-radius: 3px;
+	}
+
+	pre code {
+		background: none;
+		color: inherit;
+		padding: 0;
+		font-size: inherit;
+	}
+
+	hr {
+		border: 0;
+		border-block-start: 1px solid var(--border);
+		margin-block: 2rem;
+	}
+
+	strong {
+		color: var(--magenta);
+	}
+
+	figcaption {
+		margin-block-start: 0.5rem;
+		font-size: 0.9rem;
+		color: var(--muted);
+		text-align: center;
+	}
+}
+
+@layer components {
+	.post-date {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.post-nav {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 1rem 1.5rem;
+		border-block-start: 1px solid var(--border);
+		margin-block-start: 2rem;
+		padding-block-start: 1rem;
+	}
+
+	.post-nav a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		max-inline-size: min(100%, 24ch);
+		min-inline-size: 0;
+	}
+
+	.post-nav .next-link {
+		margin-inline-start: auto;
+		text-align: end;
+	}
+
+	.post-nav .nav-label {
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+
+	.taglist {
+		margin-block-start: 1.5rem;
+		text-align: center;
+	}
+
+	.taglist-label {
+		margin-block: 0 0.5rem;
+		font-size: 0.9rem;
+		color: var(--muted);
+	}
+
+	.taglist ul {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem 1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.taglist a {
+		color: var(--magenta);
+	}
+
+	.embvid {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 16 / 9;
+		border: 0;
+	}
+
+	footer {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+		max-inline-size: 60ch;
+		margin-inline: auto;
+		margin-block-start: 2.5rem;
+		color: var(--muted);
+		text-align: center;
+	}
+
+	.rss-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: 24px;
+		min-block-size: 24px;
+		padding: 0.25rem;
+	}
+}

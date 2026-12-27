@@ -1,20 +1,39 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Locale }}">
+<html lang="{{ .Params.lang | default .Site.Language.Locale }}">
 <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<meta name="text-scale" content="scale">
 	<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+
+	{{- $desc := "" -}}
+	{{- with .Params.description -}}
+		{{- $desc = . -}}
+	{{- else -}}
+		{{- with .Summary -}}
+			{{- $desc = . -}}
+		{{- else -}}
+			{{- with .Site.Params.description -}}
+				{{- $desc = . -}}
+			{{- end -}}
+		{{- end -}}
+	{{- end -}}
+	{{- $desc = $desc | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 155 -}}
+	{{- with $desc }}
+	<meta name="description" content="{{ . }}">
+	{{- end }}
+	<meta name="robots" content="index, follow">
 
 	<link rel="canonical" href="{{ .Permalink }}">
 	<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS" href="{{ "index.xml" | relURL }}">
-	<link rel="stylesheet" type="text/css" href="{{ "style.css" | relURL }}">
+	{{- with resources.Get "style.css" | minify | fingerprint }}
+	<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+	{{- end }}
 
-	{{ with .Site.Params.favicon }}
+	{{- with .Site.Params.favicon }}
 	<link rel="icon" href="{{ . }}">
-	{{ end }}
-
-	<meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary }}{{ end }}">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="robots" content="index, follow">
-	<meta charset="utf-8">
+	{{- end }}
 </head>
 
 <body>
@@ -45,14 +64,14 @@
 
 {{ block "footer" . }}
 <footer>
-	<a href="{{ .Site.BaseURL }}">{{ .Site.BaseURL }}</a>
+	<a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
 	{{- if .Param "showrss" }}
-	<br><br>
-	<a href="{{ "index.xml" | relURL }}">
-		<img src="{{ "rss.svg" | relURL }}"
-			style="max-height:1.5em"
-			alt="RSS Feed"
-			title="Subscribe via RSS for updates.">
+	<a class="rss-link" href="{{ "index.xml" | relURL }}" aria-label="RSS Feed" title="Subscribe via RSS for updates.">
+		<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+			<rect width="24" height="24" rx="4" fill="#e66a17"/>
+			<circle cx="6.5" cy="17.5" r="2" fill="#ffffff"/>
+			<path d="M4.5 11.5a8 8 0 0 1 8 8h2.5a10.5 10.5 0 0 0-10.5-10.5v2.5zm0-5a13 13 0 0 1 13 13H20a15.5 15.5 0 0 0-15.5-15.5v2.5z" fill="#ffffff"/>
+		</svg>
 	</a>
 	{{ end }}
 </footer>

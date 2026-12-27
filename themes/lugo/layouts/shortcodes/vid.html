@@ -1,6 +1,7 @@
-<iframe src="{{ index .Params 0 }}"
+<iframe class="embvid"
+        src="{{ index .Params 0 }}"
         loading="lazy"
         sandbox="allow-same-origin allow-scripts allow-popups"
-        allowfullscreen frameborder="0"
-        title="Embedded Video">
+        allowfullscreen
+        title="{{ .Get "title" | default "Embedded Video" }}">
 </iframe>

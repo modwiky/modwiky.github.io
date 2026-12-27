@@ -1,9 +1,10 @@
 #+title: Simple Aquatic Ecosystem
 #+author: modwiky
 #+date: <2025-11-25 Tue>
+#+lang: id
 
 ------
-[[/images/pond.jpeg]]
+{{< img src="images/pond.jpeg" alt="Clear round outdoor pond filled with lush submerged Vallisneria and aquatic plants in sunlight" priority="high" >}}
 ------
 
 Pada tulisan ini saya akan berbagi pengalaman saya membangun /simple, sustainable, low-maintenance, filterless, cheap, rock solid, crystal clear fresh water ecosystem ./ (lihat gambar diatas)

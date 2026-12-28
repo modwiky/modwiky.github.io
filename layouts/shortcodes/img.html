@@ -1,24 +1,18 @@
 {{- $src := .Get "src" | strings.TrimPrefix "/" -}}
 {{- $alt := .Get "alt" | default "" -}}
 {{- $caption := .Get "caption" -}}
-{{- $link := .Get "link" -}}
-{{- $class := .Get "class" -}}
-{{- $title := .Get "mouse" -}}
-{{- $priority := .Get "priority" -}}
-{{- $isHigh := eq $priority "high" -}}
+{{- $isHigh := eq (.Get "priority") "high" -}}
 {{- $sizes := .Get "sizes" | default "(max-width: 45rem) calc(100vw - 2.5rem), 40rem" -}}
 {{- $img := resources.Get $src -}}
 
-{{- if $caption -}}
-<figure{{ with $class }} class="{{ . }}"{{ end }}>
+{{- if $caption }}
+<figure>
 {{- end -}}
-{{- with $link }}<a href="{{ . }}">{{ end -}}
 
 {{- if $img -}}
 	{{- $widths := slice 480 800 1200 -}}
 	{{- $webpSrcset := slice -}}
 	{{- $fallbackSrcset := slice -}}
-	{{- $ext := path.Ext $img.Name | strings.ToLower -}}
 	{{- range $w := $widths -}}
 		{{- if lt $w $img.Width -}}
 			{{- $rw := $img.Resize (printf "%dx webp q82" $w) -}}
@@ -39,7 +33,6 @@
 			alt="{{ $alt }}"
 			width="{{ $img.Width }}"
 			height="{{ $img.Height }}"
-			{{- with $title }} title="{{ . }}"{{ end }}
 			{{- if $isHigh }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}
 		>
 	</picture>
@@ -47,12 +40,10 @@
 	<img
 		src="{{ .Get "src" }}"
 		alt="{{ $alt }}"
-		{{- with $title }} title="{{ . }}"{{ end }}
 		{{- if $isHigh }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}
 	>
 {{- end -}}
 
-{{- if $link }}</a>{{ end -}}
 {{- with $caption }}
 	<figcaption>{{ . }}</figcaption>
 </figure>

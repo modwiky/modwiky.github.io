@@ -1,10 +1,7 @@
 baseURL = 'https://modwiky.github.io/'
 locale = 'en-us'
 title = 'prasasti dwiky'
-theme = 'lugo'
+disableKinds = ['taxonomy', 'term']
 
 [security]
   allowContent = ['.*', '! ^text/html$']
-
-[params]
-  favicon = ''
